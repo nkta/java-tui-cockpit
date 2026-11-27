@@ -1,0 +1,9 @@
+# PR — ouvrir dans un git worktree isolé (LazyVim + Octo) dans un nouvel onglet Herdr.
+name = "PR — Ouvrir en worktree (LazyVim + Octo)"
+description = "fetch pull/<n>/head, worktree ../<repo>-pr-<n>, copie des fichiers locaux, onglet Herdr"
+type = "form"
+command = '''bash "$(git rev-parse --show-toplevel)/.herdr-plus/scripts/pr-worktree-open.sh"'''
+
+[form]
+prompt = "Numéro de la PR"
+placeholder = "42"

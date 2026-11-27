@@ -1,0 +1,11 @@
+{
+  "extras": [
+    "lazyvim.plugins.extras.dap.core",
+    "lazyvim.plugins.extras.lang.java",
+    "lazyvim.plugins.extras.lang.sql",
+    "lazyvim.plugins.extras.test.core",
+    "lazyvim.plugins.extras.util.octo"
+  ],
+  "news": {},
+  "version": 8
+}

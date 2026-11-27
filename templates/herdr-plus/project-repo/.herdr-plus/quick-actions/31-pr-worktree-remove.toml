@@ -1,0 +1,7 @@
+# PR — supprimer un worktree de revue (refuse si des fichiers suivis sont modifiés).
+# La liste est construite à l'ouverture depuis les branches pr-<n> existantes.
+name = "PR — Supprimer un worktree"
+description = "git worktree remove + git branch -D pr-<n>"
+type = "select"
+options_command = '''git worktree list --porcelain | sed -n 's#^branch refs/heads/pr-\([0-9][0-9]*\)$#\1#p' '''
+command = '''bash "$(git rev-parse --show-toplevel)/.herdr-plus/scripts/pr-worktree-remove.sh"'''

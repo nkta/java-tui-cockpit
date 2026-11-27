@@ -1,0 +1,26 @@
+# Quick action herdr-plus — exécutée via `sh -c` depuis le répertoire de lancement.
+# Les valeurs des options sont statiques (définies ici) : {{.Value}} est sûr.
+name = "Maven (mvnd)"
+description = "Lancer un goal Maven via le Maven Daemon"
+type = "select"
+command = '''mvnd {{.Value}}; printf '\n— terminé · Entrée pour fermer —\n'; read _ </dev/tty || true'''
+
+[[options]]
+label = "test"
+value = "test"
+
+[[options]]
+label = "test-compile"
+value = "test-compile"
+
+[[options]]
+label = "clean verify -DskipTests"
+value = "clean verify -DskipTests"
+
+[[options]]
+label = "clean verify"
+value = "clean verify"
+
+[[options]]
+label = "spring-boot:run (profil local)"
+value = "spring-boot:run -Dspring-boot.run.profiles=local"

@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: ShellCheck
+        run: |
+          shellcheck --version
+          shellcheck install.sh
+          shellcheck -x -P SCRIPTDIR templates/herdr-plus/project-repo/.herdr-plus/scripts/*.sh
+
+      - name: Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Syntaxe TOML / YAML / JSON
+        run: |
+          python -m pip install --quiet pyyaml
+          python - <<'PY'
+          import json, subprocess, sys, tomllib, yaml
+
+          files = subprocess.run(
+              ["git", "ls-files", "*.toml", "*.yml", "*.yaml", "*.json"],
+              check=True, capture_output=True, text=True,
+          ).stdout.split()
+          errors = 0
+          for path in files:
+              try:
+                  with open(path, "rb") as fh:
+                      if path.endswith(".toml"):
+                          tomllib.load(fh)
+                      elif path.endswith(".json"):
+                          json.load(fh)
+                      else:
+                          yaml.safe_load(fh)
+                  print(f"OK   {path}")
+              except Exception as exc:  # noqa: BLE001
+                  errors += 1
+                  print(f"FAIL {path}: {exc}")
+          print(f"{len(files)} fichier(s), {errors} erreur(s)")
+          sys.exit(1 if errors or not files else 0)
+          PY
+
+      - name: Dry-run (aucune écriture attendue)
+        run: |
+          set -euo pipefail
+          for opts in "--dry-run" "--dry-run --no-herdr-nvim"; do
+            echo "::group::./install.sh ${opts}"
+            sandbox="$(mktemp -d)"
+            HOME="$sandbox" XDG_CONFIG_HOME="$sandbox/.config" ./install.sh ${opts}
+            leftovers="$(find "$sandbox" -mindepth 1)"
+            if [ -n "$leftovers" ]; then
+              echo "::error::${opts} a créé des fichiers :"
+              echo "$leftovers"
+              exit 1
+            fi
+            if [ -n "$(git status --porcelain)" ]; then
+              echo "::error::${opts} a modifié le dépôt :"
+              git status --porcelain
+              exit 1
+            fi
+            rm -rf "$sandbox"
+            echo "::endgroup::"
+          done

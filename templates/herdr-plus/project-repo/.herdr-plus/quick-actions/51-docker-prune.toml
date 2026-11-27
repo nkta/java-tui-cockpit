@@ -1,0 +1,3 @@
+name = "Docker — Nettoyage rapide"
+description = "docker system prune -f (conteneurs arrêtés, réseaux, images orphelines)"
+command = '''docker system prune -f; printf '\n— terminé · Entrée pour fermer —\n'; read _ </dev/tty || true'''

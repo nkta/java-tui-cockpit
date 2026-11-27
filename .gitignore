@@ -1,0 +1,22 @@
+# Secrets et fichiers locaux
+.env
+.env.*
+bruno/.env
+.neoconf.json
+application-local.yml
+application-local.properties
+
+# Modèles générés par install.sh à côté d'une config existante
+*.cockpit.new
+
+# Systèmes / éditeurs
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# Artefacts
+*.log
+*.tmp

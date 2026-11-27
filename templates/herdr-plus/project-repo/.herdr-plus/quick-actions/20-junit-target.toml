@@ -1,0 +1,11 @@
+# Test JUnit ciblé : mvnd test -Dtest=<cible>
+# La saisie n'est PAS interpolée dans la commande : herdr-plus l'ajoute comme
+# dernier argument correctement échappé ("$1" de la fonction run).
+name = "Test JUnit ciblé"
+description = "mvnd test -Dtest=<Classe>[#méthode]"
+type = "form"
+command = '''run() { mvnd test -Dtest="$1"; printf '\n— terminé · Entrée pour fermer —\n'; read _ </dev/tty || true; }; run'''
+
+[form]
+prompt = "Classe ou motif de test"
+placeholder = "UserServiceTest#shouldCreateUser"

@@ -1,0 +1,55 @@
+# =============================================================================
+# java-tui-cockpit — configuration Starship
+# Cible : ~/.config/starship.toml
+# Le module AWS est TOUJOURS affiché (profil + région en jaune gras) pour
+# rendre visible en permanence si l'on travaille sur dev ou prod.
+# =============================================================================
+"$schema" = "https://starship.rs/config-schema.json"
+
+add_newline = true
+format = """
+$aws\
+$directory\
+$git_branch\
+$git_status\
+$java\
+$docker_context\
+$cmd_duration\
+$line_break\
+$character"""
+
+[aws]
+force_display = true
+format = "[$symbol$profile( \\($region\\))( \\[$duration\\])]($style) "
+symbol = "☁️  "
+style = "bold yellow"
+
+[aws.region_aliases]
+eu-west-1 = "eu-w1"
+eu-west-3 = "eu-w3"
+eu-central-1 = "eu-c1"
+us-east-1 = "us-e1"
+
+[directory]
+truncation_length = 4
+truncate_to_repo = true
+
+[git_branch]
+symbol = " "
+format = "[$symbol$branch(:$remote_branch)]($style) "
+style = "bold purple"
+
+[git_status]
+format = "([\\[$all_status$ahead_behind\\]]($style) )"
+
+[java]
+symbol = "☕ "
+format = "[$symbol($version )]($style)"
+style = "bold red"
+detect_files = ["pom.xml", "build.gradle", "build.gradle.kts", ".sdkmanrc", ".java-version", "mvnw"]
+
+[docker_context]
+only_with_files = true
+
+[cmd_duration]
+min_time = 2_000

@@ -1,0 +1,70 @@
+# =============================================================================
+# java-tui-cockpit — modèle de projet herdr-plus : service Java / Spring Boot
+#
+# Déployé par install.sh dans :
+#   $(herdr plugin config-dir cloudmanic.herdr-plus)/projects/java-service.toml.example
+# Pour l'activer : copier en *.toml (un fichier par projet), puis ajuster
+# `name` et `working_dir`. herdr-plus refuse d'ouvrir un projet dont un
+# répertoire n'existe pas : rien n'est créé à moitié.
+#
+# Ouvrir : prefix+o (cloudmanic.herdr-plus.projects)
+# Agent IA du panneau "dev" : variable COCKPIT_AGENT (défaut : claude).
+# =============================================================================
+name = "Java Service"
+description = "Service Spring Boot : LazyVim + agent IA + mvnd / runtime + Bruno / ops AWS"
+group = "Java"
+working_dir = "~/code/my-org/java-service"   # ~ et $VARS sont développés
+
+# --- Onglet 1 : dev -----------------------------------------------------------
+# ┌──────────────────────────┬───────────┐
+# │                          │ agent IA  │
+# │        nvim .  (68 %)    ├───────────┤
+# │                          │  mvnd     │
+# └──────────────────────────┴───────────┘
+[[tabs]]
+name = "dev"
+
+[[tabs.panes]]
+label = "nvim"
+command = "nvim ."
+
+[[tabs.panes]]
+label = "agent"
+split = "right"
+ratio = 0.32
+command = 'exec "${COCKPIT_AGENT:-claude}"'
+
+[[tabs.panes]]
+label = "mvnd"
+split = "down"
+ratio = 0.45
+command = "mvnd --status"
+
+# --- Onglet 2 : runtime -------------------------------------------------------
+[[tabs]]
+name = "runtime"
+
+[[tabs.panes]]
+label = "spring-boot"
+# Shell prêt : la commande est affichée, Entrée suffit (aucun démarrage auto).
+command = 'echo "▶ mvnd spring-boot:run -Dspring-boot.run.profiles=local"'
+
+[[tabs.panes]]
+label = "bruno"
+split = "right"
+ratio = 0.45
+command = "bruno-tui ./bruno"
+
+# --- Onglet 3 : ops -----------------------------------------------------------
+[[tabs]]
+name = "ops"
+
+[[tabs.panes]]
+label = "e1s"
+command = "e1s"
+
+[[tabs.panes]]
+label = "logs"
+split = "right"
+ratio = 0.40
+command = 'echo "▶ aws logs tail <log-group> --follow --since 15m --profile ${AWS_PROFILE:-dev}"'

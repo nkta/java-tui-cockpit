@@ -1,0 +1,117 @@
+# =============================================================================
+# java-tui-cockpit — configuration Herdr
+# Cible : ~/.config/herdr/config.toml
+# (déployé par install.sh ; si le fichier existe déjà, ce modèle est écrit
+#  à côté sous config.toml.cockpit.new)
+#
+# Valider après modification : herdr config check
+# Recharger à chaud       : herdr server reload-config   (ou prefix+shift+r)
+# =============================================================================
+
+[terminal]
+# Les nouveaux panneaux / onglets / workspaces héritent du répertoire courant.
+new_cwd = "follow"
+
+[keys]
+prefix = "ctrl+b"
+
+# Navigation indexée
+switch_tab = "prefix+1..9"
+switch_workspace = "prefix+shift+1..9"
+focus_agent = "prefix+alt+1..9"
+
+# -----------------------------------------------------------------------------
+# Raccourcis natifs déplacés : les touches g, d, p, b, w, r, o, k, t sont
+# réservées aux outils du cockpit (voir [[keys.command]] plus bas).
+# -----------------------------------------------------------------------------
+goto = "prefix+slash"                       # était prefix+g
+previous_tab = "prefix+shift+left"          # était prefix+p
+next_tab = "prefix+shift+right"
+toggle_sidebar = "prefix+shift+b"           # était prefix+b
+workspace_picker = "prefix+space"           # était prefix+w
+resize_mode = "prefix+shift+z"              # était prefix+r
+open_notification_target = "prefix+shift+o" # était prefix+o
+focus_pane_up = "prefix+up"                 # était prefix+k
+focus_pane_down = "prefix+down"
+focus_pane_left = "prefix+left"
+focus_pane_right = "prefix+right"
+
+# -----------------------------------------------------------------------------
+# Popups TUI
+# -----------------------------------------------------------------------------
+[[keys.command]]
+key = "prefix+g"
+type = "popup"
+command = "lazygit"
+width = "85%"
+height = "85%"
+description = "Git : lazygit"
+
+[[keys.command]]
+key = "prefix+d"
+type = "popup"
+command = "lazydocker"
+width = "90%"
+height = "85%"
+description = "Docker : lazydocker"
+
+[[keys.command]]
+key = "prefix+p"
+type = "popup"
+command = "gh dash"
+width = "90%"
+height = "85%"
+description = "GitHub : Pull Requests (gh-dash)"
+
+[[keys.command]]
+key = "prefix+a"
+type = "popup"
+command = "gh actions-dash"
+width = "90%"
+height = "85%"
+description = "GitHub : Actions (gh-actions-dash)"
+
+[[keys.command]]
+key = "prefix+b"
+type = "popup"
+command = "bruno-tui"
+width = "92%"
+height = "90%"
+description = "API : bruno-tui"
+
+[[keys.command]]
+key = "prefix+w"
+type = "popup"
+command = "e1s"
+width = "90%"
+height = "85%"
+description = "AWS : ECS (e1s)"
+
+[[keys.command]]
+key = "prefix+t"
+type = "popup"
+command = 'exec "${SHELL:-sh}"'
+width = "80%"
+height = "80%"
+description = "Terminal scratch"
+
+# -----------------------------------------------------------------------------
+# Actions de plugins
+# -----------------------------------------------------------------------------
+[[keys.command]]
+key = "prefix+r"
+type = "plugin_action"
+command = "persiyanov.reviewr.toggle"
+description = "Revue : herdr-reviewr"
+
+[[keys.command]]
+key = "prefix+o"
+type = "plugin_action"
+command = "cloudmanic.herdr-plus.projects"
+description = "herdr-plus : projets"
+
+[[keys.command]]
+key = "prefix+k"
+type = "plugin_action"
+command = "cloudmanic.herdr-plus.quick-actions"
+description = "herdr-plus : quick actions"

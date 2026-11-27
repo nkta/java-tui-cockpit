@@ -1,0 +1,18 @@
+# Profil choisi ici ; le log group (fzf si disponible) et le filtre optionnel
+# sont demandés ensuite dans le terminal.
+name = "AWS — Streamer CloudWatch"
+description = "aws logs tail --follow (profil, log group, filtre optionnel)"
+type = "select"
+command = '''bash "$(git rev-parse --show-toplevel)/.herdr-plus/scripts/aws-logs-tail.sh"'''
+
+[[options]]
+label = "dev"
+value = "dev"
+
+[[options]]
+label = "staging"
+value = "staging"
+
+[[options]]
+label = "prod-readonly"
+value = "prod-readonly"

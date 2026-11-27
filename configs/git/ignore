@@ -1,0 +1,6 @@
+# java-tui-cockpit — entrées ajoutées au gitignore global (~/.config/git/ignore)
+# Aucun secret local ne doit jamais être commité.
+.env
+.env.local
+bruno/.env
+.neoconf.json

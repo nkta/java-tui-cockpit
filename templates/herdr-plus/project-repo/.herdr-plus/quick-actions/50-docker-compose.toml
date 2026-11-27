@@ -1,0 +1,32 @@
+name = "Docker — Compose"
+description = "docker compose <commande>"
+type = "select"
+command = '''docker compose {{.Value}}; printf '\n— terminé · Entrée pour fermer —\n'; read _ </dev/tty || true'''
+
+[[options]]
+label = "up -d"
+value = "up -d"
+
+[[options]]
+label = "up -d --build"
+value = "up -d --build"
+
+[[options]]
+label = "logs -f --tail=100"
+value = "logs -f --tail=100"
+
+[[options]]
+label = "ps"
+value = "ps"
+
+[[options]]
+label = "restart"
+value = "restart"
+
+[[options]]
+label = "down"
+value = "down"
+
+[[options]]
+label = "down -v  (⚠ supprime les volumes)"
+value = "down -v"

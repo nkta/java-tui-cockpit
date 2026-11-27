@@ -1,0 +1,17 @@
+# Vérifie la session (sts get-caller-identity) avant un éventuel aws sso login, puis lance e1s.
+name = "AWS — Login SSO & e1s"
+description = "sts get-caller-identity → aws sso login si besoin → e1s"
+type = "select"
+command = '''bash "$(git rev-parse --show-toplevel)/.herdr-plus/scripts/aws-sso-e1s.sh"'''
+
+[[options]]
+label = "dev"
+value = "dev"
+
+[[options]]
+label = "staging"
+value = "staging"
+
+[[options]]
+label = "prod-readonly"
+value = "prod-readonly"

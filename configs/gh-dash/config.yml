@@ -1,0 +1,36 @@
+# =============================================================================
+# java-tui-cockpit — configuration gh-dash
+# Cible : ~/.config/gh-dash/config.yml
+# =============================================================================
+prSections:
+  - title: Mes Pull Requests
+    filters: is:open author:@me
+  - title: À relire
+    filters: is:open review-requested:@me
+
+issuesSections:
+  - title: Assignées
+    filters: is:open assignee:@me
+
+# Emplacement local des dépôts : github.com/<owner>/<repo> -> ~/code/<owner>/<repo>
+# (gh-dash supporte les clés exactes "owner/repo", "owner/*" et le gabarit
+#  ":owner/:repo" ; un joker "*/*" n'est pas reconnu.)
+repoPaths:
+  ":owner/:repo": ~/code/:owner/:repo
+
+defaults:
+  preview:
+    open: true
+    width: 60
+  prsLimit: 25
+
+keybindings:
+  prs:
+    - key: C
+      name: LazyVim + Octo
+      command: >-
+        cd {{.RepoPath}} && nvim -c ":silent Octo pr edit {{.PrNumber}}"
+    - key: v
+      name: Approuver
+      command: >-
+        gh pr review --repo {{.RepoName}} --approve {{.PrNumber}}
